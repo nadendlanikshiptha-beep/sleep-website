@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sleep Better+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --bg: #eef2f7;
+    --text: #1f2933;
+    --card: #ffffff;
+    --accent: #6366f1;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --text: #e5e7eb;
+    --card: #1e293b;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s, color 0.4s;
+}
+
+header {
+    background: linear-gradient(90deg, #6366f1, #38bdf8);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    margin-bottom: 25px;
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    color: var(--accent);
+}
+
+.toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+.checklist li {
+    list-style: none;
+    margin: 12px 0;
+}
+
+.checklist input {
+    margin-right: 10px;
+}
+
+#clock {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.tip {
+    font-size: 18px;
+    padding-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    color: #cbd5f5;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle">
+    <button onclick="toggleMode()">🌙 Toggle Mode</button>
+</div>
+
+<header>
+    <h1>Sleep Better+</h1>
+    <p>Cool tools to fight sleep deprivation</p>
+</header>
+
+<section>
+    <div class="card">
+        <h2>⏰ Live Time</h2>
+        <p id="clock"></p>
+        <p>If it’s late, your brain may need rest 💤</p>
+    </div>
+
+    <div class="card">
+        <h2>✅ Night Checklist</h2>
+        <ul class="checklist">
+            <li><input type="checkbox"> Phone put away</li>
+            <li><input type="checkbox"> Lights dimmed</li>
+            <li><input type="checkbox"> Homework finished</li>
+            <li><input type="checkbox"> Calm activity done</li>
+            <li><input type="checkbox"> Ready for sleep</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>💡 Random Sleep Tip</h2>
+        <div class="tip" id="tip"></div>
+        <br>
+        <button onclick="newTip()">New Tip</button>
+    </div>
+
+    <div class="card">
+        <h2>🌙 Why Sleep Matters</h2>
+        <p>
+            Sleep helps your brain store memories, improve focus, and manage emotions.
+            Even small improvements in sleep can make days feel easier and calmer.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Sleep Better+ | Made for learning & health</p>
+</footer>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+const tips = [
+    "Go to bed at the same time every night ⏰",
+    "Dim lights an hour before sleep 🌙",
+    "Reading beats scrolling 📖",
+    "A cool room helps sleep ❄️",
+    "Slow breathing can calm your body 🧘",
+    "Morning sunlight helps night sleep ☀️"
+];
+
+function newTip() {
+    const random = Math.floor(Math.random() * tips.length);
+    document.getElementById("tip").textContent = tips[random];
+}
+newTip();
+</script>
+
+</body>
+</html>
